@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ─── Eden and Friends — Design Tokens ──────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Palette */
+  --color-eden-green:        #6f9b3f;
+  --color-eden-green-deep:   #3f5d2a;
+  --color-eden-green-light:  #8fc454;
+  --color-eden-green-pale:   #e8f2d8;
+  --color-eden-terracotta:   #df7e3a;
+  --color-eden-terracotta-dark: #c4651e;
+  --color-eden-cream:        #f7f2e4;
+  --color-eden-cream-dark:   #ede5cc;
+  --color-eden-brown:        #5b4a37;
+  --color-eden-brown-light:  #8a7060;
+  --color-eden-card:         #fdfaf3;
+  --color-eden-overlay:      rgba(20, 40, 10, 0.45);
+
+  /* Typography */
+  --font-script:  var(--font-pacifico);
+  --font-display: var(--font-poppins);
+  --font-body:    var(--font-nunito);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base Styles ────────────────────────────────────────────────────────── */
+:root {
+  --background: var(--color-eden-cream);
+  --foreground: var(--color-eden-brown);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-eden-cream);
+  color: var(--color-eden-brown);
+  font-family: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Typography helpers ─────────────────────────────────────────────────── */
+.font-script  { font-family: var(--font-pacifico), cursive; }
+.font-display { font-family: var(--font-poppins), sans-serif; }
+.font-body    { font-family: var(--font-nunito), sans-serif; }
+
+/* ─── Focus ring (accessibility) ────────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--color-eden-terracotta);
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+
+/* ─── Scrollbar (minor cosmetic) ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-eden-cream-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-eden-green); border-radius: 4px; }
+
+/* ─── Smooth image rendering ─────────────────────────────────────────────── */
+img { image-rendering: -webkit-optimize-contrast; }
+
+/* ─── Butterfly wing flutter ─────────────────────────────────────────────── */
+@keyframes flutter {
+  0%, 100% { transform: scaleX(1) translateY(0); }
+  50%      { transform: scaleX(0.72) translateY(-2px); }
+}
+.animate-flutter      { animation: flutter 0.28s ease-in-out infinite; transform-origin: center; }
+.animate-flutter-slow { animation: flutter 0.42s ease-in-out infinite; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flutter,
+  .animate-flutter-slow { animation: none; }
 }
